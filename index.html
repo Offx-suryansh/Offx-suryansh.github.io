@@ -18,6 +18,9 @@
   <meta name="twitter:description" content="Projects, skills, training, certificates and contact details for Suryansh Sharma.">
   <link rel="canonical" href="https://suryanshsharma.runs-at.dev/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -52,8 +55,38 @@
   </script>
 </head>
 <body>
+  <!-- Subtle ambient atmosphere layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Minimalist page loader -->
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-brand">Suryansh<span>.</span></div>
+      <div class="loader-track">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+      <p class="loader-meta">PORTFOLIO · LOADING</p>
+    </div>
+  </div>
+
+  <!-- Scroll progress indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Custom cursor (desktop pointer: fine only) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
+
+  <header class="site-header" id="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="Suryansh Sharma home">
         Suryansh<span>.</span>
@@ -61,6 +94,7 @@
       <button
         class="menu-toggle"
         id="menu-toggle"
+        type="button"
         aria-expanded="false"
         aria-controls="nav-links"
         aria-label="Toggle navigation"
@@ -78,94 +112,115 @@
         >
           CVIn.bio <span aria-hidden="true">↗</span>
         </a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#terminal">Terminal</a>
-        <a href="#contact" class="nav-contact">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#terminal" data-nav="terminal">Terminal</a>
+        <a href="#contact" class="nav-contact magnetic" data-nav="contact">
           Contact <span aria-hidden="true">↗</span>
         </a>
       </div>
     </nav>
   </header>
+
   <main id="main">
     <section class="hero section container" id="home">
       <div class="hero-copy">
-        <p class="eyebrow">
-          <span class="status-dot"></span>
-          COMPUTER SCIENCE & ENGINEERING STUDENT
+        <p class="eyebrow hero-reveal">
+          <span class="status-indicator" aria-hidden="true">
+            <span class="status-ping"></span>
+            <span class="status-dot"></span>
+          </span>
+          COMPUTER SCIENCE &amp; ENGINEERING STUDENT
         </p>
-        <h1>
-          Hi, I'm <span>Suryansh Sharma.</span><br>
-          Building for the web.
+        <h1 class="hero-title">
+          <span class="title-line"><span>Hi, I'm <em class="title-muted">Suryansh Sharma.</em></span></span>
+          <span class="title-line"><span>Building for the web.</span></span>
         </h1>
-        <p class="hero-intro">
+        <p class="hero-type-row hero-reveal" aria-live="polite">
+          <span class="hero-type-prefix">&gt;_</span>
+          <span class="hero-type-text" id="hero-typewriter">Aspiring Full-Stack Developer</span>
+          <span class="type-cursor" aria-hidden="true"></span>
+        </p>
+        <p class="hero-intro hero-reveal">
           I’m a B.Tech Computer Science student at Lamrin Tech Skills
           University Punjab, exploring full-stack development and
           building practical projects as I learn.
         </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">
-            Explore projects <span aria-hidden="true">↘</span>
+        <div class="hero-actions hero-reveal">
+          <a class="button button-primary magnetic" href="#projects">
+            Explore projects <span class="btn-arrow" aria-hidden="true">↘</span>
           </a>
-          <a class="button button-secondary" href="#contact">
+          <a class="button button-secondary magnetic" href="#contact">
             Get in touch
           </a>
-          <a class="button button-secondary" href="#resume">
-            Resume ↗
+          <a class="button button-secondary magnetic" href="#resume">
+            Resume <span class="btn-arrow" aria-hidden="true">↗</span>
           </a>
           <a
-            class="button button-secondary"
+            class="button button-secondary magnetic"
             href="https://cvin.bio/suryansh-sharma"
             target="_blank"
             rel="noopener noreferrer"
           >
-            My Profile ↗
+            My Profile <span class="btn-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
-        <div class="hero-socials" aria-label="Professional profiles">
-          <a href="https://github.com/Offx-suryansh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/offxsuryansh/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="https://www.instagram.com/offx.suryansh/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-          <a href="https://cvin.bio/suryansh-sharma" target="_blank" rel="noopener noreferrer">CVIn.bio ↗</a>
-          <span>Based in India</span>
+        <div class="hero-socials hero-reveal" aria-label="Professional profiles">
+          <a href="https://github.com/Offx-suryansh" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/offxsuryansh/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/offx.suryansh/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+          <a href="https://cvin.bio/suryansh-sharma" target="_blank" rel="noopener noreferrer">CVIn.bio <span aria-hidden="true">↗</span></a>
+          <span class="hero-location">Based in India</span>
         </div>
       </div>
-      <div class="hero-card" aria-label="Portfolio introduction card">
-        <div class="card-top">
-          <span>PERSONAL PORTFOLIO</span>
-          <span class="card-mark">✳</span>
-        </div>
-        <img
-          class="monogram monogram-photo"
-          src="assets/profile.png"
-          alt="Profile picture of Suryansh Sharma"
-        >
-        <p class="card-name">Suryansh Sharma</p>
-        <p class="card-role">Aspiring Full-Stack Developer</p>
-        <div class="card-line"></div>
-        <div class="card-bottom">
-          <span>LEARN</span>
-          <span>BUILD</span>
-          <span>IMPROVE</span>
+
+      <div class="hero-card-wrap hero-reveal">
+        <div class="hero-card" id="hero-card" aria-label="Portfolio introduction card">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="card-top">
+            <span>PERSONAL PORTFOLIO</span>
+            <span class="card-mark" aria-hidden="true">✳</span>
+          </div>
+          <div class="card-avatar-wrap">
+            <div class="card-avatar-ring" aria-hidden="true"></div>
+            <img
+              class="monogram monogram-photo"
+              src="assets/profile.png"
+              alt="Profile picture of Suryansh Sharma"
+              decoding="async"
+            >
+          </div>
+          <div class="card-identity">
+            <p class="card-name">Suryansh Sharma</p>
+            <p class="card-role">Aspiring Full-Stack Developer</p>
+          </div>
+          <div class="card-line"></div>
+          <div class="card-bottom">
+            <span>LEARN</span>
+            <span>BUILD</span>
+            <span>IMPROVE</span>
+          </div>
         </div>
       </div>
-      <a class="scroll-cue" href="#about">
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About section">
         <span class="scroll-line"></span>
         SCROLL TO EXPLORE
       </a>
     </section>
+
     <section class="section section-muted" id="about">
       <div class="container section-grid">
-        <div>
+        <div class="reveal-group">
           <p class="eyebrow">01 / ABOUT ME</p>
-          <h2>
+          <h2 class="reveal-heading">
             Curious by nature.<br>
             <span class="muted-heading">Developer in progress.</span>
           </h2>
         </div>
-        <div class="about-copy">
+        <div class="about-copy reveal-group">
           <p>
             I’m a Computer Science and Engineering student who enjoys
             learning how websites and applications work, from the user
@@ -178,83 +233,158 @@
             applications.
           </p>
           <div class="about-facts">
-            <div>
+            <div class="fact-item">
               <span class="fact-label">EDUCATION</span>
               <strong>B.Tech CSE</strong>
             </div>
-            <div>
+            <div class="fact-item">
               <span class="fact-label">UNIVERSITY</span>
               <strong>Lamrin Tech Skills University</strong>
             </div>
-            <div>
+            <div class="fact-item">
               <span class="fact-label">EXPECTED GRADUATION</span>
               <strong>2028</strong>
             </div>
-            <div>
+            <div class="fact-item">
               <span class="fact-label">FOCUS</span>
-              <strong>Web & Full-Stack Development</strong>
+              <strong>Web &amp; Full-Stack Development</strong>
             </div>
           </div>
         </div>
       </div>
     </section>
+
     <section class="section container" id="skills">
-      <div class="section-heading">
+      <div class="section-heading reveal-group">
         <div>
           <p class="eyebrow">02 / TOOLKIT</p>
-          <h2>Skills I'm building.</h2>
+          <h2 class="reveal-heading">Skills I'm building.</h2>
         </div>
         <p class="section-note">
           A practical toolkit that grows with every project.
         </p>
       </div>
-      <div class="skills-grid">
-        <article class="skill-card">
-          <span class="skill-number">01</span>
+      <div class="skills-grid" id="skills-grid">
+        <article class="skill-card spotlight-card" tabindex="0">
+          <div class="skill-card-head">
+            <span class="skill-number">01</span>
+            <span class="skill-pulse" aria-hidden="true"></span>
+          </div>
           <h3>Web Development</h3>
-          <p>HTML · CSS · JavaScript · Bootstrap</p>
+          <p class="sr-only">HTML · CSS · JavaScript · Bootstrap</p>
+          <div class="skill-chips" aria-hidden="true">
+            <span class="skill-chip">HTML</span>
+            <span class="skill-chip">CSS</span>
+            <span class="skill-chip">JavaScript</span>
+            <span class="skill-chip">Bootstrap</span>
+          </div>
+          <div class="skill-track" aria-hidden="true">
+            <span class="skill-track-bar"></span>
+          </div>
         </article>
-        <article class="skill-card">
-          <span class="skill-number">02</span>
-          <h3>Programming & Backend</h3>
-          <p>Java · Spring Boot (beginner)</p>
+        <article class="skill-card spotlight-card" tabindex="0">
+          <div class="skill-card-head">
+            <span class="skill-number">02</span>
+            <span class="skill-pulse" aria-hidden="true"></span>
+          </div>
+          <h3>Programming &amp; Backend</h3>
+          <p class="sr-only">Java · Spring Boot (beginner)</p>
+          <div class="skill-chips" aria-hidden="true">
+            <span class="skill-chip">Java</span>
+            <span class="skill-chip">Spring Boot (beginner)</span>
+          </div>
+          <div class="skill-track" aria-hidden="true">
+            <span class="skill-track-bar"></span>
+          </div>
         </article>
-        <article class="skill-card">
-          <span class="skill-number">03</span>
+        <article class="skill-card spotlight-card" tabindex="0">
+          <div class="skill-card-head">
+            <span class="skill-number">03</span>
+            <span class="skill-pulse" aria-hidden="true"></span>
+          </div>
           <h3>Databases</h3>
-          <p>MongoDB · SQL Server</p>
+          <p class="sr-only">MongoDB · SQL Server</p>
+          <div class="skill-chips" aria-hidden="true">
+            <span class="skill-chip">MongoDB</span>
+            <span class="skill-chip">SQL Server</span>
+          </div>
+          <div class="skill-track" aria-hidden="true">
+            <span class="skill-track-bar"></span>
+          </div>
         </article>
-        <article class="skill-card">
-          <span class="skill-number">04</span>
+        <article class="skill-card spotlight-card" tabindex="0">
+          <div class="skill-card-head">
+            <span class="skill-number">04</span>
+            <span class="skill-pulse" aria-hidden="true"></span>
+          </div>
           <h3>Tools</h3>
-          <p>Git · GitHub · VS Code · IntelliJ IDEA</p>
+          <p class="sr-only">Git · GitHub · VS Code · IntelliJ IDEA</p>
+          <div class="skill-chips" aria-hidden="true">
+            <span class="skill-chip">Git</span>
+            <span class="skill-chip">GitHub</span>
+            <span class="skill-chip">VS Code</span>
+            <span class="skill-chip">IntelliJ IDEA</span>
+          </div>
+          <div class="skill-track" aria-hidden="true">
+            <span class="skill-track-bar"></span>
+          </div>
         </article>
       </div>
-    </section>    <section class="section section-muted" id="projects">
+    </section>
+
+    <section class="section section-muted projects-section" id="projects">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading projects-heading reveal-group">
           <div>
             <p class="eyebrow">03 / SELECTED WORK</p>
-            <h2>Projects & experiments.</h2>
+            <h2 class="reveal-heading">Projects &amp; experiments.</h2>
           </div>
-          <p class="section-note">
-            Selected work, live experiments, and code you can explore.
-          </p>
+          <div class="projects-heading-right">
+            <p class="section-note">
+              Selected work, live experiments, and code you can explore.
+            </p>
+            <div class="projects-progress-hud" aria-hidden="true">
+              <span class="projects-hud-index" id="projects-hud-index">01</span>
+              <div class="projects-hud-track">
+                <div class="projects-hud-bar" id="projects-hud-bar"></div>
+              </div>
+              <span class="projects-hud-total">05</span>
+            </div>
+          </div>
         </div>
-        <div class="projects-list">
-          <article class="project-card">
-            <div class="project-index">01</div>
-            <div class="project-content">
-              <div class="project-topline">
-              <div class="project-image-box">
-                <img src="assets/project-voice-controller.png" alt="Voice Presentation Controller project preview" loading="lazy">
+        <div class="projects-divider" id="projects-divider" aria-hidden="true"></div>
+
+        <div class="projects-list" id="projects-list">
+          <article class="project-card spotlight-card" data-project-index="01" data-cursor="VIEW ↗">
+            <span class="project-border-glow" aria-hidden="true"></span>
+            <span class="project-watermark" aria-hidden="true">01</span>
+            <div class="project-media-col">
+              <a
+                class="project-image-box"
+                href="https://suryanshsharma.runs-at.dev/voice-presentation-controller/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Voice Presentation Controller live demo"
+              >
+                <div class="project-image-inner">
+                  <img src="assets/project-voice-controller.png" alt="Voice Presentation Controller project preview" decoding="async">
+                </div>
+                <span class="project-sheen" aria-hidden="true"></span>
                 <span class="project-image-placeholder">ADD PROJECT IMAGE</span>
+                <span class="project-image-overlay" aria-hidden="true"><span>Open demo ↗</span></span>
+              </a>
+            </div>
+            <div class="project-content">
+              <div class="project-meta-row project-anim">
+                <span class="project-index">01</span>
+                <div class="project-topline">
+                  <span class="project-type">WEB APPLICATION</span>
+                  <span class="project-status">Project</span>
+                </div>
+                <div class="project-symbol" aria-hidden="true">⌁</div>
               </div>
-                <span class="project-type">WEB APPLICATION</span>
-                <span class="project-status">Project</span>
-              </div>
-              <h3>Voice Presentation Controller</h3>
-              <p>
+              <h3 class="project-title-mask"><span>Voice Presentation Controller</span></h3>
+              <p class="project-anim">
                 A web application concept for controlling presentation
                 slides with voice commands, using browser-based speech
                 recognition and navigation controls.
@@ -265,26 +395,43 @@
                 <span>JavaScript</span>
                 <span>Web Speech API</span>
               </div>
-              <div class="project-links">
-                <a class="project-live-link" href="https://suryanshsharma.runs-at.dev/voice-presentation-controller/" target="_blank" rel="noopener noreferrer">Try live demo ↗</a>
-                <a href="https://github.com/Offx-suryansh/Voice-Presentation-Controller" target="_blank" rel="noopener noreferrer">Find on GitHub ↗</a>
+              <div class="project-links project-anim">
+                <a class="project-live-link magnetic" href="https://suryanshsharma.runs-at.dev/voice-presentation-controller/" target="_blank" rel="noopener noreferrer">Try live demo <span class="link-arrow" aria-hidden="true">↗</span></a>
+                <a class="project-repo-link magnetic" href="https://github.com/Offx-suryansh/Voice-Presentation-Controller" target="_blank" rel="noopener noreferrer">Find on GitHub <span class="link-arrow" aria-hidden="true">↗</span></a>
               </div>
             </div>
-            <div class="project-symbol" aria-hidden="true">⌁</div>
           </article>
-          <article class="project-card">
-            <div class="project-index">02</div>
-            <div class="project-content">
-              <div class="project-topline">
-              <div class="project-image-box">
-                <img src="assets/project-ultron.png" alt="ULTRON project preview" loading="lazy">
+
+          <article class="project-card project-card-reverse spotlight-card" data-project-index="02" data-cursor="VIEW ↗">
+            <span class="project-border-glow" aria-hidden="true"></span>
+            <span class="project-watermark" aria-hidden="true">02</span>
+            <div class="project-media-col">
+              <a
+                class="project-image-box"
+                href="https://suryanshsharma.runs-at.dev/ULTRON-WEB/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open ULTRON WEB live demo"
+              >
+                <div class="project-image-inner">
+                  <img src="assets/project-ultron.png" alt="ULTRON project preview" decoding="async">
+                </div>
+                <span class="project-sheen" aria-hidden="true"></span>
                 <span class="project-image-placeholder">ADD PROJECT IMAGE</span>
+                <span class="project-image-overlay" aria-hidden="true"><span>Open demo ↗</span></span>
+              </a>
+            </div>
+            <div class="project-content">
+              <div class="project-meta-row project-anim">
+                <span class="project-index">02</span>
+                <div class="project-topline">
+                  <span class="project-type">WEB-BASED VOICE ASSISTANT</span>
+                  <span class="project-status">Web Version Live</span>
+                </div>
+                <div class="project-symbol" aria-hidden="true">⌘</div>
               </div>
-                <span class="project-type">WEB-BASED VOICE ASSISTANT</span>
-                <span class="project-status">Web Version Live</span>
-              </div>
-              <h3>ULTRON WEB</h3>
-              <p>
+              <h3 class="project-title-mask"><span>ULTRON WEB</span></h3>
+              <p class="project-anim">
                 ULTRON WEB is the browser-based version of my voice
                 assistant project, designed to bring the ULTRON assistant
                 experience to the web. The separate desktop EXE version
@@ -296,39 +443,57 @@
                 <span>Voice Assistant</span>
                 <span>Project Details</span>
               </div>
-              <div class="project-links">
+              <div class="project-links project-anim">
                 <a
-                  class="project-live-link"
+                  class="project-live-link magnetic"
                   href="https://suryanshsharma.runs-at.dev/ULTRON-WEB/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Try web version ↗
+                  Try web version <span class="link-arrow" aria-hidden="true">↗</span>
                 </a>
                 <a
+                  class="project-repo-link magnetic"
                   href="https://github.com/Offx-suryansh/ULTRON-PRIME-"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View repository ↗
+                  View repository <span class="link-arrow" aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
-            <div class="project-symbol" aria-hidden="true">⌘</div>
           </article>
-          <article class="project-card">
-            <div class="project-index">03</div>
-            <div class="project-content">
-              <div class="project-topline">
-              <div class="project-image-box">
-                <img src="assets/project-crypto-tracker.png" alt="Crypto Tracker project preview" loading="lazy">
+
+          <article class="project-card spotlight-card" data-project-index="03" data-cursor="VIEW ↗">
+            <span class="project-border-glow" aria-hidden="true"></span>
+            <span class="project-watermark" aria-hidden="true">03</span>
+            <div class="project-media-col">
+              <a
+                class="project-image-box"
+                href="https://suryanshsharma.runs-at.dev/crypto-tracker/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Crypto Tracker live demo"
+              >
+                <div class="project-image-inner">
+                  <img src="assets/project-crypto-tracker.png" alt="Crypto Tracker project preview" decoding="async">
+                </div>
+                <span class="project-sheen" aria-hidden="true"></span>
                 <span class="project-image-placeholder">ADD PROJECT IMAGE</span>
+                <span class="project-image-overlay" aria-hidden="true"><span>Open demo ↗</span></span>
+              </a>
+            </div>
+            <div class="project-content">
+              <div class="project-meta-row project-anim">
+                <span class="project-index">03</span>
+                <div class="project-topline">
+                  <span class="project-type">CRYPTO &amp; FINANCE</span>
+                  <span class="project-status">Live</span>
+                </div>
+                <div class="project-symbol" aria-hidden="true">↗</div>
               </div>
-                <span class="project-type">CRYPTO & FINANCE</span>
-                <span class="project-status">Live</span>
-              </div>
-              <h3>Crypto Tracker</h3>
-              <p>
+              <h3 class="project-title-mask"><span>Crypto Tracker</span></h3>
+              <p class="project-anim">
                 A responsive crypto dashboard to explore cryptocurrency
                 prices, market movements, and convert currencies using
                 external APIs.
@@ -340,26 +505,43 @@
                 <span>CoinGecko API</span>
                 <span>Currency API</span>
               </div>
-              <div class="project-links">
-                <a class="project-live-link" href="https://suryanshsharma.runs-at.dev/crypto-tracker/" target="_blank" rel="noopener noreferrer">Try live demo ↗</a>
-                <a href="https://github.com/Offx-suryansh/crypto-tracker" target="_blank" rel="noopener noreferrer">Find on GitHub ↗</a>
+              <div class="project-links project-anim">
+                <a class="project-live-link magnetic" href="https://suryanshsharma.runs-at.dev/crypto-tracker/" target="_blank" rel="noopener noreferrer">Try live demo <span class="link-arrow" aria-hidden="true">↗</span></a>
+                <a class="project-repo-link magnetic" href="https://github.com/Offx-suryansh/crypto-tracker" target="_blank" rel="noopener noreferrer">Find on GitHub <span class="link-arrow" aria-hidden="true">↗</span></a>
               </div>
             </div>
-            <div class="project-symbol" aria-hidden="true">↗</div>
           </article>
-          <article class="project-card">
-            <div class="project-index">04</div>
-            <div class="project-content">
-              <div class="project-topline">
-              <div class="project-image-box">
-                <img src="assets/project-cineverse.png" alt="CINEVERSE project preview" loading="lazy">
+
+          <article class="project-card project-card-reverse spotlight-card" data-project-index="04" data-cursor="VIEW ↗">
+            <span class="project-border-glow" aria-hidden="true"></span>
+            <span class="project-watermark" aria-hidden="true">04</span>
+            <div class="project-media-col">
+              <a
+                class="project-image-box"
+                href="https://cineverse-fullstack.onrender.com/#home"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open CINEVERSE live demo"
+              >
+                <div class="project-image-inner">
+                  <img src="assets/project-cineverse.png" alt="CINEVERSE project preview" decoding="async">
+                </div>
+                <span class="project-sheen" aria-hidden="true"></span>
                 <span class="project-image-placeholder">ADD PROJECT IMAGE</span>
+                <span class="project-image-overlay" aria-hidden="true"><span>Open demo ↗</span></span>
+              </a>
+            </div>
+            <div class="project-content">
+              <div class="project-meta-row project-anim">
+                <span class="project-index">04</span>
+                <div class="project-topline">
+                  <span class="project-type">MOVIE DISCOVERY PLATFORM</span>
+                  <span class="project-status">Live</span>
+                </div>
+                <div class="project-symbol" aria-hidden="true">🎬</div>
               </div>
-                <span class="project-type">MOVIE DISCOVERY PLATFORM</span>
-                <span class="project-status">Live</span>
-              </div>
-              <h3>CINEVERSE</h3>
-              <p>
+              <h3 class="project-title-mask"><span>CINEVERSE</span></h3>
+              <p class="project-anim">
                 A movie discovery and recommendation platform where users
                 can explore trending and popular films, search movies, view
                 details, build a personal watchlist, and share reviews.
@@ -371,31 +553,48 @@
                 <span>TMDB API</span>
                 <span>LocalStorage</span>
               </div>
-              <p class="timeline-note">
+              <p class="timeline-note project-note project-anim">
                 <strong>TMDB access note:</strong> Movie data may be blocked
                 on some networks or in some regions. If movies do not load,
                 try accessing the demo with a VPN.
               </p>
-              <div class="project-links">
-                <a class="project-live-link" href="https://cineverse-fullstack.onrender.com/#home" target="_blank" rel="noopener noreferrer">Try live demo ↗</a>
-                <a href="https://github.com/Offx-suryansh/CINEVERSE" target="_blank" rel="noopener noreferrer">Find on GitHub ↗</a>
+              <div class="project-links project-anim">
+                <a class="project-live-link magnetic" href="https://cineverse-fullstack.onrender.com/#home" target="_blank" rel="noopener noreferrer">Try live demo <span class="link-arrow" aria-hidden="true">↗</span></a>
+                <a class="project-repo-link magnetic" href="https://github.com/Offx-suryansh/CINEVERSE" target="_blank" rel="noopener noreferrer">Find on GitHub <span class="link-arrow" aria-hidden="true">↗</span></a>
               </div>
             </div>
-            <div class="project-symbol" aria-hidden="true">🎬</div>
           </article>
-          <article class="project-card">
-            <div class="project-index">05</div>
-            <div class="project-content">
-              <div class="project-topline">
-              <div class="project-image-box">
-                <img src="assets/project-nexus-hr.png" alt="NEXUS HR project preview" loading="lazy">
+
+          <article class="project-card spotlight-card" data-project-index="05" data-cursor="VIEW ↗">
+            <span class="project-border-glow" aria-hidden="true"></span>
+            <span class="project-watermark" aria-hidden="true">05</span>
+            <div class="project-media-col">
+              <a
+                class="project-image-box"
+                href="https://nexus-hr-full-stack.onrender.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open NEXUS HR live demo"
+              >
+                <div class="project-image-inner">
+                  <img src="assets/project-nexus-hr.png" alt="NEXUS HR project preview" decoding="async">
+                </div>
+                <span class="project-sheen" aria-hidden="true"></span>
                 <span class="project-image-placeholder">ADD PROJECT IMAGE</span>
+                <span class="project-image-overlay" aria-hidden="true"><span>Open demo ↗</span></span>
+              </a>
+            </div>
+            <div class="project-content">
+              <div class="project-meta-row project-anim">
+                <span class="project-index">05</span>
+                <div class="project-topline">
+                  <span class="project-type">HR MANAGEMENT SYSTEM</span>
+                  <span class="project-status">Live</span>
+                </div>
+                <div class="project-symbol" aria-hidden="true">✳</div>
               </div>
-                <span class="project-type">HR MANAGEMENT SYSTEM</span>
-                <span class="project-status">Live</span>
-              </div>
-              <h3>NEXUS HR</h3>
-              <p>
+              <h3 class="project-title-mask"><span>NEXUS HR</span></h3>
+              <p class="project-anim">
                 A full-stack Human Resource Management System for managing
                 employee records and departments. Built with a Spring Boot
                 backend, REST APIs, and a MySQL database, with a simple web interface.
@@ -409,26 +608,32 @@
                 <span>CSS</span>
                 <span>JavaScript</span>
               </div>
-              <div class="project-links">
-                <a class="project-live-link" href="https://nexus-hr-full-stack.onrender.com" target="_blank" rel="noopener noreferrer">Try live demo ↗</a>
-                <a href="https://github.com/Offx-suryansh/Nexus-HR-Full-Stack" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+              <div class="project-links project-anim">
+                <a class="project-live-link magnetic" href="https://nexus-hr-full-stack.onrender.com" target="_blank" rel="noopener noreferrer">Try live demo <span class="link-arrow" aria-hidden="true">↗</span></a>
+                <a class="project-repo-link magnetic" href="https://github.com/Offx-suryansh/Nexus-HR-Full-Stack" target="_blank" rel="noopener noreferrer">View repository <span class="link-arrow" aria-hidden="true">↗</span></a>
               </div>
             </div>
-            <div class="project-symbol" aria-hidden="true">✳</div>
           </article>
         </div>
       </div>
-    </section>    <section class="section container" id="experience">
-      <div class="section-heading">
+    </section>
+
+    <section class="section container" id="experience">
+      <div class="section-heading reveal-group">
         <div>
-          <p class="eyebrow">04 / EXPERIENCE & LEARNING</p>
-          <h2>Learning beyond the classroom.</h2>
+          <p class="eyebrow">04 / EXPERIENCE &amp; LEARNING</p>
+          <h2 class="reveal-heading">Learning beyond the classroom.</h2>
         </div>
       </div>
-      <div class="timeline">
+
+      <div class="timeline" id="experience-timeline">
+        <div class="timeline-rail" aria-hidden="true">
+          <div class="timeline-rail-progress" id="timeline-progress"></div>
+        </div>
         <article class="timeline-item">
+          <div class="timeline-node" aria-hidden="true"></div>
           <div class="timeline-date">NOV 2025 – JAN 2026</div>
-          <div>
+          <div class="timeline-body">
             <h3>Web Development Intern — Internboot</h3>
             <p>
               Remote internship involving hands-on learning and
@@ -440,8 +645,9 @@
           </div>
         </article>
         <article class="timeline-item">
+          <div class="timeline-node" aria-hidden="true"></div>
           <div class="timeline-date">TRAINING</div>
-          <div>
+          <div class="timeline-body">
             <h3>AVR Bootcamp — NIELIT Ropar</h3>
             <p>
               Hands-on introduction to Augmented and Virtual Reality
@@ -453,10 +659,12 @@
           </div>
         </article>
       </div>
-      <div class="cert-box">
-        <div>
+
+      <div class="cert-box spotlight-card reveal-group">
+        <div class="cert-heading">
           <p class="eyebrow">CERTIFICATES</p>
-          <h3>Courses & credentials</h3>
+          <h3>Courses &amp; credentials</h3>
+          <p class="cert-count">7 verified credentials on LinkedIn</p>
         </div>
         <div class="cert-content">
           <div class="certificate-item">
@@ -464,49 +672,49 @@
               <strong>AVR Bootcamp — NIELIT Ropar</strong>
               <p>Training certificate · July 31, 2025</p>
             </div>
-            <a class="certificate-link" href="https://lnkd.in/p/g96DqY8F" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn ↗</a>
+            <a class="certificate-link" href="https://lnkd.in/p/g96DqY8F" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn <span class="link-arrow" aria-hidden="true">↗</span></a>
           </div>
           <div class="certificate-item">
             <div>
               <strong>Web Development Internship — Internboot</strong>
               <p>45-day internship certificate · November 28, 2025 – January 12, 2026</p>
             </div>
-            <a class="certificate-link" href="https://lnkd.in/p/gVNcTk8U" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn ↗</a>
+            <a class="certificate-link" href="https://lnkd.in/p/gVNcTk8U" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn <span class="link-arrow" aria-hidden="true">↗</span></a>
           </div>
           <div class="certificate-item">
             <div>
-              <strong>AI Agents for Everyone & AI Bootcamp with 100 Hands-on Labs — Udemy</strong>
+              <strong>AI Agents for Everyone &amp; AI Bootcamp with 100 Hands-on Labs — Udemy</strong>
               <p>35.5-hour AI and AI Agents bootcamp · July 15, 2026</p>
             </div>
-            <a class="certificate-link" href="https://lnkd.in/p/gYdKTQRe" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn ↗</a>
+            <a class="certificate-link" href="https://lnkd.in/p/gYdKTQRe" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn <span class="link-arrow" aria-hidden="true">↗</span></a>
           </div>
           <div class="certificate-item">
             <div>
               <strong>SQL Server Foundations Course — ScholarHat</strong>
               <p>SQL Server and database fundamentals</p>
             </div>
-            <a class="certificate-link" href="https://lnkd.in/p/gZFqq2Wm" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn ↗</a>
+            <a class="certificate-link" href="https://lnkd.in/p/gZFqq2Wm" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn <span class="link-arrow" aria-hidden="true">↗</span></a>
           </div>
           <div class="certificate-item">
             <div>
               <strong>MongoDB Foundations Course for Beginners — ScholarHat</strong>
               <p>MongoDB and NoSQL database fundamentals</p>
             </div>
-            <a class="certificate-link" href="https://lnkd.in/p/g34trjRb" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn ↗</a>
+            <a class="certificate-link" href="https://lnkd.in/p/g34trjRb" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn <span class="link-arrow" aria-hidden="true">↗</span></a>
           </div>
           <div class="certificate-item">
             <div>
               <strong>Life Skills (Jeevan Kaushal) 2.0 – Basic Level — Wadhwani Foundation</strong>
               <p>60-hour life skills training</p>
             </div>
-            <a class="certificate-link" href="https://lnkd.in/p/gex-qWk8" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn ↗</a>
+            <a class="certificate-link" href="https://lnkd.in/p/gex-qWk8" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn <span class="link-arrow" aria-hidden="true">↗</span></a>
           </div>
           <div class="certificate-item">
             <div>
               <strong>CS105: Introduction to Python — Saylor Academy</strong>
               <p>36-hour Python programming course · Completed July 8, 2025 · Final score: 98.42%</p>
             </div>
-            <a class="certificate-link" href="https://lnkd.in/p/gsQ-YF9C" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn ↗</a>
+            <a class="certificate-link" href="https://lnkd.in/p/gsQ-YF9C" target="_blank" rel="noopener noreferrer">View certificate on LinkedIn <span class="link-arrow" aria-hidden="true">↗</span></a>
           </div>
           <p class="other-certificates">
             Explore more certificates and professional updates on my
@@ -515,11 +723,12 @@
         </div>
       </div>
     </section>
+
     <section class="section section-muted" id="resume">
-      <div class="container resume-panel">
+      <div class="container resume-panel spotlight-card reveal-group">
         <div>
           <p class="eyebrow">05 / RESUME</p>
-          <h2>
+          <h2 class="reveal-heading">
             A quick overview<br>
             <span class="muted-heading">of my journey.</span>
           </h2>
@@ -530,8 +739,8 @@
           </p>
         </div>
         <div class="resume-actions">
-          <a class="button button-primary" href="resume.html">View resume ↗</a>
-          <button class="button button-secondary" id="print-resume" type="button">
+          <a class="button button-primary magnetic" href="resume.html">View resume <span class="btn-arrow" aria-hidden="true">↗</span></a>
+          <button class="button button-secondary magnetic" id="print-resume" type="button">
             Print / Save as PDF
           </button>
           <p class="fine-print">
@@ -541,49 +750,70 @@
         </div>
       </div>
     </section>
+
     <section class="section container terminal-section" id="terminal">
-      <div class="section-heading">
+      <div class="section-heading reveal-group">
         <div>
           <p class="eyebrow">06 / EXPLORE</p>
-          <h2>A little developer terminal.</h2>
+          <h2 class="reveal-heading">A little developer terminal.</h2>
         </div>
         <p class="section-note">
-          Type <code>help</code> to see available commands.
+          Type <code>help</code> or click a suggestion below. Use ↑↓ for history &amp; Tab to autocomplete.
         </p>
       </div>
-      <div class="terminal-window">
+      <div class="terminal-window spotlight-card reveal-group" data-cursor="CODE">
         <div class="terminal-bar">
-          <span></span>
-          <span></span>
-          <span></span>
+          <div class="terminal-dots" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
           <p>offx@portfolio: ~</p>
+          <span class="terminal-badge" aria-hidden="true">LIVE</span>
+        </div>
+        <div class="terminal-suggestions" aria-label="Quick terminal commands">
+          <button type="button" class="terminal-chip" data-cmd="help">help</button>
+          <button type="button" class="terminal-chip" data-cmd="about">about</button>
+          <button type="button" class="terminal-chip" data-cmd="projects">projects</button>
+          <button type="button" class="terminal-chip" data-cmd="skills">skills</button>
+          <button type="button" class="terminal-chip" data-cmd="experience">experience</button>
+          <button type="button" class="terminal-chip" data-cmd="certificates">certificates</button>
+          <button type="button" class="terminal-chip" data-cmd="education">education</button>
+          <button type="button" class="terminal-chip" data-cmd="socials">socials</button>
+          <button type="button" class="terminal-chip" data-cmd="neofetch">neofetch</button>
+          <button type="button" class="terminal-chip" data-cmd="clear">clear</button>
         </div>
         <div class="terminal-output" id="terminal-output" aria-live="polite">
-          <p>Welcome. This is a small, local portfolio terminal.</p>
-          <p>Type <code>help</code> to get started.</p>
+          <p class="terminal-boot">Welcome. This is a small, local portfolio terminal.</p>
+          <p class="terminal-boot">Type <code>help</code> to get started — or press <code>Tab</code> to autocomplete commands.</p>
         </div>
-        <form class="terminal-form" id="terminal-form">
+        <form class="terminal-form" id="terminal-form" autocomplete="off">
           <label for="terminal-input">
-            <span aria-hidden="true">›</span>
+            <span class="terminal-prompt" aria-hidden="true">›</span>
             <span class="sr-only">Terminal command</span>
           </label>
-          <input
-            id="terminal-input"
-            name="command"
-            type="text"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="help"
-            aria-label="Enter a portfolio command"
-          >
-          <button type="submit">Run</button>
+          <div class="terminal-input-wrap">
+            <input
+              id="terminal-input"
+              name="command"
+              type="text"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="help"
+              aria-label="Enter a portfolio command"
+            >
+            <span class="terminal-caret" aria-hidden="true"></span>
+          </div>
+          <button type="submit" class="magnetic">Run</button>
         </form>
       </div>
     </section>
+
     <section class="section contact-section" id="contact">
-      <div class="container contact-inner">
+      <div class="container contact-inner reveal-group">
         <p class="eyebrow">07 / CONTACT</p>
-        <h2>
+        <h2 class="reveal-heading">
           Have a project or opportunity<br>
           in mind?
         </h2>
@@ -592,11 +822,11 @@
           people working on useful web projects.
         </p>
         <div class="email-row">
-          <a class="email-link" href="mailto:sharmasuryansh159@gmail.com">
-            sharmasuryansh159@gmail.com <span aria-hidden="true">↗</span>
+          <a class="email-link magnetic" href="mailto:sharmasuryansh159@gmail.com">
+            sharmasuryansh159@gmail.com <span class="link-arrow" aria-hidden="true">↗</span>
           </a>
           <button
-            class="copy-email"
+            class="copy-email magnetic"
             id="copy-email"
             type="button"
             data-email="sharmasuryansh159@gmail.com"
@@ -616,13 +846,32 @@
       </div>
     </section>
   </main>
+
   <footer class="footer">
     <div class="container footer-inner">
       <a class="brand" href="#home">Suryansh<span>.</span></a>
       <p>Designed and built with care by Suryansh Sharma.</p>
-      <a href="#home">Back to top ↑</a>
+      <a href="#home" class="footer-top-link">Back to top ↑</a>
     </div>
   </footer>
-  <script src="script.js"></script>
+
+  <!-- Floating Back-to-Top button with SVG scroll progress ring -->
+  <button
+    class="back-to-top magnetic"
+    id="back-to-top"
+    type="button"
+    aria-label="Back to top"
+  >
+    <svg class="btt-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="btt-ring-bg" cx="22" cy="22" r="19"></circle>
+      <circle class="btt-ring-progress" id="btt-ring-progress" cx="22" cy="22" r="19"></circle>
+    </svg>
+    <span class="btt-arrow" aria-hidden="true">↑</span>
+  </button>
+
+  <!-- GSAP + ScrollTrigger (CDN, lightweight, GitHub Pages compatible) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
