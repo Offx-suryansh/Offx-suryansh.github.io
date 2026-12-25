@@ -785,7 +785,7 @@
       "02. ULTRON WEB — https://suryanshsharma.runs-at.dev/ULTRON-WEB/",
       "03. Crypto Tracker — https://suryanshsharma.runs-at.dev/crypto-tracker/",
       "04. CINEVERSE — https://cineverse-fullstack.onrender.com/#home",
-      "05. NEXUS HR — https://nexus-hr-full-stack.onrender.com",
+      "05. AUREVIA Workforce Management — https://aurevia-workforce-management.onrender.com/index.html",
       "Type `open projects` to inspect previews & GitHub repositories."
     ],
     skills: [
